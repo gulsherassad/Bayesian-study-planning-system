@@ -135,14 +135,14 @@ For the struggling student, practice was close behind intense (2.28 vs 2.68). Th
 
 ## Main program
 main.py connects everything:
-- Asks for the exam date and works out days left (3 or less = few)
+- Asks for one or more exam dates and plans for the closest one
 - Asks if the student is struggling or advanced, and how hard each concept is
-- Uses those answers as evidence, runs inference and expected utility, and picks the best action
-- Books the action in the Study Planner calendar
+- Goes through every day from today until the day before the exam. For each day it works out the days left (3 or less = few), runs inference and expected utility, picks the best action and books it on that day
+- Today's session starts at the next full hour, and future days start at 10am
 
-Tested:
-- Struggling, all hard, exam in 2 days: picked intense, 5 hour block added to the calendar
-- Advanced, all easy, exam in 17 days: picked rest, block replaced with a rest day
+Tested: struggling, all hard, exams on Dec 4 and Dec 15. It planned for Dec 4 and booked practice for the first 3 days, then intense for the last 3 days. The plan ramps up as the exam gets closer, which is the "avoid last minute cramming" idea.
+
+Limitation: mastery doesn't go up after a study day, so the plan only changes when the days left go from many to few. A dynamic Bayes net would be the way to model learning over days.
 
 ## Scenarios
 I tested 6 students to show the system picks different actions:
@@ -162,4 +162,19 @@ Changing only the concept difficulty changes the action:
 Earlier I was worried student level would matter more than difficulty. The results show difficulty still changes the decision, so I kept my mastery numbers.
 
 The chart is in scenarios.png.
+
+## Steps and progress
+Done:
+- Designed the network (concepts, variables, arrows)
+- Wrote all the CPTs with my reasoning
+- Ran inference with BeliefPropagation
+- Defined 4 actions and the utility function
+- Expected utility and picking the best action
+- Booking actions in Google Calendar
+- main.py: takes exam dates and plans every day until the closest exam
+- Tested 6 student scenarios with a results chart
+- README
+
+Still to do:
+- Final project deliverables
 
