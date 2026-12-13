@@ -114,32 +114,32 @@ if __name__ == '__main__':
     print(inference.query(variables=['StudyNeed'], evidence=advanced))
     print(inference.query(variables=['Stress'], evidence=advanced))
 
-# draw the network (same as the class example)
-di_graph = nx.DiGraph(model.edges())
+    # draw the network (same as the class example)
+    di_graph = nx.DiGraph(model.edges())
 
-# spring_layout made it messy so I placed the nodes in rows myself
-pos = {
-    'Difficulty_C1': (0, 2), 'Difficulty_C2': (2, 2), 'Difficulty_C3': (4, 2), 'StudentLevel': (6, 2),
-    'Mastery_C1': (0, 1), 'Mastery_C2': (2, 1), 'Mastery_C3': (4, 1), 'DaysLeft': (6, 1),
-    'StudyNeed': (3, 0), 'Stress': (6, 0),
-}
+    # spring_layout made it messy so I placed the nodes in rows myself
+    pos = {
+        'Difficulty_C1': (0, 2), 'Difficulty_C2': (2, 2), 'Difficulty_C3': (4, 2), 'StudentLevel': (6, 2),
+        'Mastery_C1': (0, 1), 'Mastery_C2': (2, 1), 'Mastery_C3': (4, 1), 'DaysLeft': (6, 1),
+        'StudyNeed': (3, 0), 'Stress': (6, 0),
+    }
 
-plt.figure(figsize=(12, 6))
-nx.draw(
-    di_graph,
-    pos,
-    with_labels=True,
-    node_size=4500,
-    node_color='skyblue',
-    edgecolors='black',
-    font_size=8,
-    font_weight='bold',
-    edge_color='gray',
-    width=2,
-    arrows=True,
-    arrowsize=20
-)
-plt.title("Study Planner Bayes Net")
-plt.axis('off')
-plt.savefig('network.png')
-plt.show()
+    plt.figure(figsize=(12, 6))
+    nx.draw(
+        di_graph,
+        pos,
+        with_labels=True,
+        node_size=4500,
+        node_color='skyblue',
+        edgecolors='black',
+        font_size=8,
+        font_weight='bold',
+        edge_color='gray',
+        width=2,
+        arrows=True,
+        arrowsize=20
+    )
+    plt.title("Study Planner Bayes Net")
+    plt.axis('off')
+    plt.savefig('network.png')
+    plt.show()
