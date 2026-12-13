@@ -1,0 +1,23 @@
+/Users/guch/Documents/bayesian-study-planner/Bayesian-study-planning-system/venv/lib/python3.13/site-packages/pgmpy/estimators/__init__.py:4: FutureWarning: `pgmpy.estimators.StructureScore` is deprecated and will be removed in v1.3.0. Use `pgmpy.structure_score` instead.
+  from .StructureScore import (
+PASS: model is valid
+PASS: network has 10 variables
+  P(StudyNeed=high) = 0.64
+PASS: struggling + all hard + exam soon -> high study need is most likely
+  P(StudyNeed=low) = 0.74
+PASS: advanced + all easy + exam far -> low study need is most likely
+  P(Stress=high) few days = 0.75  many days = 0.25
+PASS: stress is higher when the exam is close
+PASS: hard concept -> lower mastery than easy concept
+PASS: all utility values are between -10 and +10
+PASS: struggling, hard/hard/hard, few days left -> intense
+PASS: struggling, hard/hard/hard, many days left -> practice
+PASS: struggling, easy/easy/easy, few days left -> practice
+PASS: struggling, easy/easy/easy, many days left -> light
+PASS: advanced, hard/hard/hard, few days left -> light
+PASS: advanced, easy/hard/easy, few days left -> light
+PASS: advanced, easy/easy/easy, few days left -> rest
+PASS: advanced, easy/easy/easy, many days left -> rest
+PASS: all 4 actions get picked at least once
+
+16 passed, 0 failed
